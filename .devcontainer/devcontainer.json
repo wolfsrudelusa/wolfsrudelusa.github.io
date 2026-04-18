@@ -1,7 +1,7 @@
 // For format details, see https://aka.ms/devcontainer.json. For config options, see the README at:
 // https://github.com/microsoft/vscode-dev-containers/tree/v0.245.2/containers/docker-existing-dockerfile
 {
-	"name": "AstroJS Dockerfile",
+	"name": "AstroJS Node Website",
 	"build": {
 		"context": "..",
 		"dockerfile": "Dockerfile",
@@ -18,6 +18,7 @@
 		"ASTRO_TELEMETRY_DISABLED": "1"
 	},
 	"forwardPorts": [3000],
+	"postCreateCommand": "git config set --global --append safe.directory ${containerWorkspaceFolder}",
 	"postStartCommand": "yarn dev",
 	"customizations": {
 		"vscode": {
