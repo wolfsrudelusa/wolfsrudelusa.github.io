@@ -1,0 +1,34 @@
+version: 2
+
+multi-ecosystem-groups:
+  devops:
+    open-pull-requests-limit: 5
+    schedule:
+      interval: weekly
+
+  developer-tool:
+    open-pull-requests-limit: 5
+    schedule:
+      interval: monthly
+
+
+updates:
+  - package-ecosystem: devcontainers
+    directory: .devcontainer
+    patterns: [ "*" ]
+    multi-ecosystem-group: developer-tool
+
+  - package-ecosystem: docker
+    patterns: [ "*" ]
+    multi-ecosystem-group: developer-tool
+    directory: .devcontainer
+
+  - package-ecosystem: npm
+    directory: /
+    patterns: [ "*" ]
+    multi-ecosystem-group: developer-tool
+
+  - package-ecosystem: github-actions
+    directory: .github/workflows
+    patterns: [ "*" ]
+    multi-ecosystem-group: devops
